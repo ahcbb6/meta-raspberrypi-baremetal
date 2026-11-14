@@ -20,10 +20,8 @@ the system will build all the examples, if desired, it may be set to the example
 |:-------:|--------------------------------------------------|
 
 
-[masterBadge]: https://dev.azure.com/ahcbb6/meta-raspberrypi-baremetal/_apis/build/status%2FRaspberry%20Pi%20Baremetal?branchName=master
-[masterPipeline]: https://dev.azure.com/ahcbb6/meta-raspberrypi-baremetal/_build?definitionId=35&branchName=master
-[mickledoreBadge]: https://dev.azure.com/ahcbb6/meta-raspberrypi-baremetal/_apis/build/status%2FRaspberry%20Pi%20Baremetal?branchName=mickledore
-[mickledorePipeline]: https://dev.azure.com/ahcbb6/meta-raspberrypi-baremetal/_build?definitionId=35&branchName=mickledore
+[masterBadge]: https://github.com/ahcbb6/meta-raspberrypi-baremetal/actions/workflows/pico.yml/badge.svg?branch=master
+[masterPipeline]: https://github.com/ahcbb6/meta-raspberrypi-baremetal/actions/workflows/pico.yml?query=branch%3Amaster
 
 
 ## Dependencies
