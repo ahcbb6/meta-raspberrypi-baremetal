@@ -1,0 +1,31 @@
+From: Copilot <223556219+Copilot@users.noreply.github.com>
+Subject: [PATCH] host: include pthread headers before defining __unused
+
+glibc 2.43 uses __unused as a field name in its pthread mutex structure.
+If pico/platform.h is included first, its __unused attribute macro removes
+the field name, breaking C++ compilation and the mutex initializers used
+by libstdc++. This affects picotool's model.cpp on Ubuntu 26.04.
+
+Include pthread.h before defining the SDK macros, alongside the existing
+glibc-specific include. Header guards then prevent later C++ standard
+library includes from parsing pthread declarations with __unused defined.
+This only changes the host platform header, not the embedded platform.
+
+Upstream-Status: Pending
+Related: https://github.com/raspberrypi/picotool/issues/300
+
+---
+ src/host/pico_platform/include/pico/platform.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/src/host/pico_platform/include/pico/platform.h b/src/host/pico_platform/include/pico/platform.h
+--- a/src/host/pico_platform/include/pico/platform.h
++++ b/src/host/pico_platform/include/pico/platform.h
+@@ -14,6 +14,7 @@
+ #if defined __unix__ && defined __GLIBC__
+ 
+ #include <sys/cdefs.h>
++#include <pthread.h>
+ 
+ #endif
+ 

@@ -14,6 +14,7 @@ PV = "${PICO_SDK_VERSION}+git${SRCPV}"
 
 # Patches required to allow us to use our own toolchain
 SRC_URI:append = " file://use-native-tools-in-SDK.patch"
+SRC_URI:append:class-native = " file://include-pthread-before-unused.patch"
 
 EXTRA_OECMAKE:append = " -DPICO_GCC_TRIPLE=arm-oe-eabi"
 
