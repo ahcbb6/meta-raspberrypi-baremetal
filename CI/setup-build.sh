@@ -22,9 +22,11 @@ fi
 cd "$GITHUB_WORKSPACE"
 git clone --depth 1 --branch "$OE_BRANCH" "$OE_URL" openembedded-core
 git clone --depth 1 --branch "$BITBAKE_BRANCH" "$BITBAKE_URL" bitbake
+# Enabled layers cannot nest; keep the pinned submodule revision in a sibling worktree.
+git -C source/layers/meta-freertos worktree add --detach "$GITHUB_WORKSPACE/meta-freertos" HEAD
 {
     printf 'Machine: %s\nUpstream branch: %s\nBitBake branch: %s\n' "$MACHINE" "$OE_BRANCH" "$BITBAKE_BRANCH"
-    for repository in source openembedded-core bitbake source/layers/meta-freertos; do
+    for repository in source openembedded-core bitbake meta-freertos; do
         printf '%s: ' "$repository"
         git -C "$repository" rev-parse HEAD
     done
@@ -32,7 +34,7 @@ git clone --depth 1 --branch "$BITBAKE_BRANCH" "$BITBAKE_URL" bitbake
 
 # shellcheck source=/dev/null
 source openembedded-core/oe-init-build-env "$CI_BUILD_DIR"
-bitbake-layers add-layer "$GITHUB_WORKSPACE/source/layers/meta-freertos"
+bitbake-layers add-layer "$GITHUB_WORKSPACE/meta-freertos"
 bitbake-layers add-layer "$GITHUB_WORKSPACE/source"
 cat >> conf/local.conf <<EOF
 MACHINE = "$MACHINE"

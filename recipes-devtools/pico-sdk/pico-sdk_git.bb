@@ -4,7 +4,7 @@ SUMMARY = "The Raspberry Pi Pico SDK (henceforth the SDK) provides the headers, 
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://LICENSE.TXT;md5=db74c933ca4b8bb864b9088bec194057"
 
-require pico-sdk-version.inc
+require files/pico-sdk-version.inc
 
 # TODO: use submodules fetcher for the SDK (it currently fails to recursively fetch submodules)
 SRC_URI = "git://github.com/raspberrypi/pico-sdk.git;protocol=https;branch=master"
@@ -20,8 +20,8 @@ EXTRA_OECMAKE:append = " -DPICO_GCC_TRIPLE=arm-oe-eabi"
 
 PICO_SDK_INSTALLDIR = "${localstatedir}/pico-sdk/"
 
-do_configure[noexec] = "1"
-do_compile[noexec] = "1"
+do_configure[noexec] = True
+do_compile[noexec] = True
 
 do_install(){
     install -d ${D}${PICO_SDK_INSTALLDIR}
@@ -29,5 +29,5 @@ do_install(){
 }
 
 SYSROOT_DIRS += "${PICO_SDK_INSTALLDIR}"
-INHIBIT_SYSROOT_STRIP = "1"
+INHIBIT_SYSROOT_STRIP = True
 BBCLASSEXTEND = "native"

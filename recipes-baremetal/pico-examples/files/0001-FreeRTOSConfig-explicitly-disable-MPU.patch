@@ -1,0 +1,17 @@
+Subject: [PATCH] FreeRTOSConfig: explicitly disable MPU support
+
+FreeRTOS 11.3.3 requires configENABLE_MPU to be defined for the ARM_CM0
+port. The RP2040 Cortex-M0+ has no MPU, so explicitly disable it.
+
+Upstream-Status: Pending
+
+--- a/FreeRTOS-example/include/FreeRTOSConfig.h
++++ b/FreeRTOS-example/include/FreeRTOSConfig.h
+@@ -29,6 +29,7 @@
+ #define FREERTOS_CONFIG_H
+ 
+ 
++#define configENABLE_MPU                        0
+ #define configUSE_PREEMPTION                    1
+ #define configUSE_IDLE_HOOK                     0
+ #define configUSE_TICK_HOOK                     0

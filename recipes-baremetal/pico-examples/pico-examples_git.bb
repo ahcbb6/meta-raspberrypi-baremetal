@@ -8,7 +8,7 @@ SRC_URI = "git://github.com/raspberrypi/pico-examples.git;protocol=https;branch=
 SRC_URI:append = " file://use-native-tools.patch"
 
 
-require pico-sdk-version.inc
+require files/pico-sdk-version.inc
 
 SRCREV = "${PICO_EXAMPLES_SRCREV}"
 PV = "${PICO_SDK_VERSION}+git${SRCPV}"

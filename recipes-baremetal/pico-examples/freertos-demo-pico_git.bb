@@ -10,6 +10,7 @@ S = "${UNPACKDIR}/app"
 
 SRC_URI += " \
     git://github.com/ahcbb6/FreeRTOS-raspberrypi-pico.git;name=app;destsuffix=app;branch=main;protocol=https \
+    file://0001-FreeRTOSConfig-explicitly-disable-MPU.patch;patchdir=${S} \
 "
 SRCREV_FORMAT = "freertos_app"
 SRCREV_app = "9518ff491c62be40c03b0dc6f01863c58c320130"

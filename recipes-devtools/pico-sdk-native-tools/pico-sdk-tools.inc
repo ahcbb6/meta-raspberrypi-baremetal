@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://${S}/../../LICENSE.TXT;md5=db74c933ca4b8bb864b9088bec
 
 SRC_URI = "git://github.com/raspberrypi/pico-sdk.git;protocol=https;branch=master"
 
-require pico-sdk-version.inc
+require files/pico-sdk-version.inc
 
 # Move these two to an inc file, get it off the layer.conf
 SRCREV = "${PICO_SDK_SRCREV}"
